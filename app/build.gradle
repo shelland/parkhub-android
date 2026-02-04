@@ -1,0 +1,113 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.google.gms.google.services)
+
+    id 'com.google.firebase.crashlytics'
+}
+
+android {
+    namespace 'pro.parkhub'
+    compileSdk {
+        version = release(36)
+    }
+
+    defaultConfig {
+        applicationId "pro.parkhub"
+        minSdk 36
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    buildFeatures {
+        viewBinding true
+    }
+}
+
+dependencies {
+    implementation libs.appcompat
+    implementation libs.material
+    implementation libs.constraintlayout
+    implementation libs.navigation.fragment
+    implementation libs.navigation.ui
+    implementation libs.firebase.messaging
+
+    // Import the BoM for the Firebase platform
+    implementation(platform("com.google.firebase:firebase-bom:34.8.0"))
+
+    // Add the dependencies for the Crashlytics and Analytics libraries
+    // When using the BoM, you don't specify versions in Firebase library dependencies
+    implementation("com.google.firebase:firebase-crashlytics")
+    implementation("com.google.firebase:firebase-analytics")
+
+    implementation 'com.google.android.gms:play-services-maps:20.0.0'
+    implementation 'com.google.android.gms:play-services-location:21.3.0'
+    implementation 'com.google.maps.android:android-maps-utils:4.0.0'
+
+    implementation 'androidx.room:room-runtime:2.8.4'
+    annotationProcessor 'androidx.room:room-compiler:2.8.4'
+
+    implementation 'com.squareup.retrofit2:retrofit:3.0.0'
+    implementation 'com.squareup.okhttp3:logging-interceptor:5.3.2'
+    implementation 'com.squareup.retrofit2:converter-gson:3.0.0'
+    implementation 'com.squareup.okhttp3:okhttp:5.3.2'
+    implementation 'com.google.code.gson:gson:2.13.2'
+
+    implementation 'com.squareup.picasso:picasso:2.71828'
+
+    // https://github.com/wasabeef/picasso-transformations
+    implementation 'jp.wasabeef:picasso-transformations:2.4.0'
+
+    // https://github.com/AppIntro/AppIntro
+    implementation 'com.github.AppIntro:AppIntro:6.3.1' 
+
+    // https://github.com/Yalantis/uCrop
+    implementation 'com.github.yalantis:ucrop:2.2.8'
+
+    implementation 'com.microsoft.signalr:signalr:10.0.2'
+
+    // https://github.com/GrenderG/Toasty
+    implementation 'com.github.GrenderG:Toasty:1.5.0'
+
+    // https://github.com/Droppers/AnimatedBottomBar
+    implementation 'nl.joery.animatedbottombar:library:1.1.0'
+
+    // https://github.com/Dhaval2404/android-form-validation
+    implementation 'com.github.dhaval2404:android-form-validation:1.0'
+
+    // https://github.com/kenglxn/QRGen
+    implementation 'com.github.kenglxn.QRGen:android:2.6.0'
+
+    implementation "com.github.permissions-dispatcher:permissionsdispatcher:4.9.2"
+    annotationProcessor "com.github.permissions-dispatcher:permissionsdispatcher-processor:4.9.2"
+
+    // https://github.com/Spikeysanju/MotionToast
+    implementation 'com.github.Spikeysanju:MotionToast:1.4'
+
+    // https://github.com/ChuckerTeam/chucker
+    debugImplementation 'com.github.chuckerteam.chucker:library:4.3.0'
+    releaseImplementation 'com.github.chuckerteam.chucker:library-no-op:4.3.0'
+
+    implementation 'com.google.android.gms:play-services-code-scanner:16.1.0'
+
+    implementation 'androidx.work:work-runtime:2.11.1'
+
+    // https://github.com/journeyapps/zxing-android-embedded
+    implementation ("com.journeyapps:zxing-android-embedded:4.3.0")
+
+    testImplementation libs.junit
+    androidTestImplementation libs.ext.junit
+    androidTestImplementation libs.espresso.core
+}
